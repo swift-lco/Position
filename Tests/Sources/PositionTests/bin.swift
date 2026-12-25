@@ -7,13 +7,8 @@ private enum PositionTestFailure: Error {
 
 @main
 enum PositionTestMain {
-    static func main() async throws {
-        let reporter = PlainTextTestReporter()
-        let result = await TestRunner.run(PositionTestSuite.suite, sink: reporter)
-        print(await reporter.rendered())
-        if result.isFailure {
-            throw PositionTestFailure.failed
-        }
+    static func main() async {
+        await TestCLI.run(PositionTestSuite.suite)
     }
 }
 
